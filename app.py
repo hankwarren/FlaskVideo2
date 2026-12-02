@@ -1,4 +1,5 @@
 from flask import Flask, Response
+from libcamera import Transform
 from picamera2 import Picamera2
 from picamera2.encoders import MJPEGEncoder
 from picamera2.outputs import FileOutput
@@ -9,7 +10,9 @@ app = Flask(__name__)
 
 # 1. Initialize and configure Picamera2
 picam2 = Picamera2()
-video_config = picam2.create_video_configuration(main={"size": (640, 480)})
+video_config = picam2.create_video_configuration(
+    main={"size": (640, 480)},
+    transform=Transform(hflip=0, vflip=1))
 picam2.configure(video_config)
 
 # 2. Start the hardware-accelerated MJPEG encoder

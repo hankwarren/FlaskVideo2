@@ -1,0 +1,46 @@
+from flask import Flask, Response
+from picamera2 import Picamera2
+from picamera2.encoders import MJPEGEncoder
+from picamera2.outputs import FileOutput
+from streaming_output import StreamingOutput
+
+
+app = Flask(__name__)
+
+# 1. Initialize and configure Picamera2
+picam2 = Picamera2()
+video_config = picam2.create_video_configuration(main={"size": (1280, 720)})
+picam2.configure(video_config)
+
+# 2. Start the hardware-accelerated MJPEG encoder
+output = StreamingOutput()
+picam2.start_recording(MJPEGEncoder(), FileOutput(output))
+
+def generate_frames():
+    while True:
+        with output.condition:
+            output.condition.wait()
+            frame = output.frame
+        
+        # Yield the JPEG frame formatted for multipart/x-mixed-replace
+        yield (b'--frame\r\n'
+               b'Content-Type: image/jpeg\r\n'
+               b'Content-Length: ' + f"{len(frame)}".encode() + b'\r\n\r\n' +
+               frame + b'\r\n')
+
+@app.route('/stream.mjpg')
+def video_feed():
+    return Response(
+        generate_frames(),
+        mimetype='multipart/x-mixed-replace; boundary=frame'
+    )
+
+@app.route('/')
+def index():
+    return '<html><body><img src="/stream.mjpg" width="1280" height="720" /></body></html>'
+
+if __name__ == '__main__':
+    try:
+        app.run(host='0.0.0.0', port=8000, threaded=True)
+    finally:
+        picam2.stop_recording()

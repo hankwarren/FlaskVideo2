@@ -37,7 +37,7 @@ def video_feed():
 
 @app.route('/')
 def index():
-    return '<html><body><img src="/stream.mjpg" width="1280" height="720" /></body></html>'
+    return '<html><body><center><h1>Stream Video</h1><img src="/stream.mjpg" width="320" height="240" /></center></body></html>'
 
 if __name__ == '__main__':
     try:

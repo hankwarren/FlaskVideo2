@@ -9,7 +9,7 @@ app = Flask(__name__)
 
 # 1. Initialize and configure Picamera2
 picam2 = Picamera2()
-video_config = picam2.create_video_configuration(main={"size": (320, 20)})
+video_config = picam2.create_video_configuration(main={"size": (640, 480)})
 picam2.configure(video_config)
 
 # 2. Start the hardware-accelerated MJPEG encoder
@@ -37,7 +37,7 @@ def video_feed():
 
 @app.route('/')
 def index():
-    return '<html><body><center><h1>Stream Video</h1><img src="/stream.mjpg" width="320" height="240" /></center></body></html>'
+    return '<html><body><center><h1>Stream Video</h1><img src="/stream.mjpg" width="640" height="480" /></center></body></html>'
 
 if __name__ == '__main__':
     try:

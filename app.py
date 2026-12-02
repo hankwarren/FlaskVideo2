@@ -9,7 +9,7 @@ app = Flask(__name__)
 
 # 1. Initialize and configure Picamera2
 picam2 = Picamera2()
-video_config = picam2.create_video_configuration(main={"size": (1280, 720)})
+video_config = picam2.create_video_configuration(main={"size": (320, 20)})
 picam2.configure(video_config)
 
 # 2. Start the hardware-accelerated MJPEG encoder

@@ -1,4 +1,4 @@
-from flask import Flask, Response
+from flask import Flask, Response, render_template
 from libcamera import Transform
 from picamera2 import Picamera2
 from picamera2.encoders import MJPEGEncoder
@@ -40,7 +40,9 @@ def video_feed():
 
 @app.route('/')
 def index():
-    return '<html><body><center><h1>Stream Video</h1><img src="/stream.mjpg" width="640" height="480" /></center></body></html>'
+    return render_template('index.html',
+                           title='Stream Video',
+                           )
 
 if __name__ == '__main__':
     try:
